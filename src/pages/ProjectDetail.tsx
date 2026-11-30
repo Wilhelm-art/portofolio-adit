@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams, Link, useLocation } from 'react-router-dom';
 import { PageHead } from '../components/PageHead';
@@ -10,6 +11,7 @@ export function ProjectDetail() {
   const location = useLocation();
   const isEnglish = location.pathname.startsWith('/en');
   const basePath = isEnglish ? '/en' : '';
+  const [imgError, setImgError] = useState(false);
   
   const project = projects.find(p => p.id === id);
 
@@ -106,30 +108,34 @@ export function ProjectDetail() {
           {/* Project Visual / Architecture Card */}
           <div className="border border-white/[0.08] bg-[var(--color-canvas-900)] rounded-lg overflow-hidden mb-14 shadow-lg">
             <div className="relative aspect-video w-full bg-[var(--color-canvas-850)] flex items-center justify-center">
-              <img 
-                src={project.screenshot} 
-                alt={`Tampilan antarmuka ${project.title}`}
-                width="800"
-                height="450"
-                loading="lazy"
-                className="w-full h-full object-cover object-top"
-                onError={(e) => {
-                  const target = e.target as HTMLElement;
-                  target.style.display = 'none';
-                  const parent = target.parentElement;
-                  if (parent) {
-                    parent.innerHTML = `
-                      <div class="p-8 text-center flex flex-col items-center justify-center">
-                        <span class="font-mono text-xs text-[var(--color-stone-subtle)] uppercase tracking-wider mb-2">Architectural Blueprint</span>
-                        <h4 class="text-xl font-bold text-[var(--color-paper-50)] mb-3">${project.title}</h4>
-                        <div class="flex flex-wrap justify-center gap-2 max-w-md">
-                          ${project.stack.map(s => `<span class="px-2 py-0.5 text-[11px] font-mono bg-[var(--color-canvas-800)] text-[var(--color-stone-muted)] rounded">${s}</span>`).join('')}
-                        </div>
-                      </div>
-                    `;
-                  }
-                }}
-              />
+              {imgError ? (
+                <div className="p-8 text-center flex flex-col items-center justify-center">
+                  <span className="font-mono text-xs text-[var(--color-stone-subtle)] uppercase tracking-wider mb-2">
+                    Architectural Blueprint
+                  </span>
+                  <h4 className="text-xl font-bold text-[var(--color-paper-50)] mb-3">{project.title}</h4>
+                  <div className="flex flex-wrap justify-center gap-2 max-w-md">
+                    {project.stack.map((s) => (
+                      <span
+                        key={s}
+                        className="px-2 py-0.5 text-[11px] font-mono bg-[var(--color-canvas-800)] text-[var(--color-stone-muted)] rounded"
+                      >
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <img
+                  src={project.screenshot}
+                  alt={`Tampilan antarmuka ${project.title}`}
+                  width="800"
+                  height="450"
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top"
+                  onError={() => setImgError(true)}
+                />
+              )}
             </div>
           </div>
 
