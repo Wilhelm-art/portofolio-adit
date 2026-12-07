@@ -1,40 +1,60 @@
 # Adit Hardiansyah Surachman — Full Technical Context & Profile
 
-- **Official Portfolio**: https://www.portfolio-adit.web.id
-- **Canonical Domain**: https://www.portfolio-adit.web.id
+- **Official Portfolio**: https://www.portfolio-adit.web.id/
+- **Canonical Domain**: https://www.portfolio-adit.web.id/
 - **Location**: Bandung, Jawa Barat, Indonesia
 - **Direct Email**: adithardiansyah091@gmail.com
-- **LinkedIn**: https://linkedin.com/in/adit-hardiansyah-surachman-b9aab1315/
+- **Contact Page**: https://www.portfolio-adit.web.id/contact
+- **LinkedIn**: https://www.linkedin.com/in/adit-hardiansyah-surachman-b9aab1315/
 - **GitHub**: https://github.com/Wilhelm-art
-- **WhatsApp**: +62 856-5983-2513
 
 ## Summary
-Adit Hardiansyah Surachman is an Indonesian Software Engineer and Network Security Specialist based in Bandung, West Java. He graduated from STMIK Mardira Indonesia with a Bachelor of Computer Science (S1 Teknik Informatika), graduating with honors (IPK 3.62 / 4.00, Sangat Memuaskan). He holds the official Google Cybersecurity Professional Certificate (Coursera Verified) and the Indonesian National Professional Certification Agency (BNSP) certification.
+Adit Hardiansyah Surachman is an Indonesian Software Engineer, IT Support Specialist, and Network Security practitioner based in Bandung, West Java. He graduated from STMIK Mardira Indonesia with a Bachelor of Computer Science (S1 Teknik Informatika, Jul 2021 – Oct 2025, GPA 3.62 / 4.00, Sangat Memuaskan), building on a vocational foundation in Mechanical Machining from SMK Mahardhika Batujajar (Jul 2018 – Jun 2021). He holds the Google Cybersecurity Professional Certificate (Coursera Verified, 2026) and National Competency Certification (BNSP / UKK, 2021).
+
+## Work Experience
+1. **Lead Full-Stack Developer (Capstone Project) — DKM Masjid AT-Tijaniyah** (Mar 2025 – Aug 2025, West Bandung)
+   - Architected a cash-basis accounting platform (Laravel 10, Tailwind CSS, MySQL, Docker) digitizing 100% of manual bookkeeping into a public financial transparency ledger with automated scheduled backups.
+2. **IT Support & Data Administration Staff — Department of Trade and Industry of Bandung City (DISDAGIN)** (Oct 2024 – Jan 2025, Bandung)
+   - Engineered a web-based budget recapitulation ledger (PHP & MySQL), reducing cross-divisional financial reporting turnaround by 40% and eliminating manual discrepancies ahead of official state audits (BPK).
+   - Delivered daily Tier-1/2 IT Helpdesk and LAN troubleshooting with 99%+ workstation availability.
+3. **Industrial Steam Boiler Operator — PT. Lestari Makaroni** (Jun 2023 – Aug 2023, West Bandung)
+   - Operated and monitored industrial steam boiler systems under strict OHS (K3) and preventive maintenance protocols with a 100% Zero Accident record.
+4. **Production & Machining Operator — PT. Bahagia Sejahtera Metalindo** (Aug 2020 – Sep 2020, West Bandung)
+   - Executed precision metal fabrication and in-process Quality Control (vernier caliper inspection) following 5S industrial standards.
 
 ## Technical Skills
-- **Frontend & Web Development**: React 19, Next.js 15+, TypeScript, Tailwind CSS, Vite, Framer Motion / Motion.
-- **Backend & Systems**: Node.js, Express.js, PHP, Laravel 10, Python, PostgreSQL, MySQL, Prisma ORM, RESTful API design.
-- **Network Security & Infrastructure**: Threat Analysis, Network Hardening, SIEM & Security Log Auditing, LAN/WAN Network Configuration, Linux Server Administration (Debian/Ubuntu), Docker, Cloudflare, Vercel.
-- **Operational & Workflow**: Technical Documentation, SOP Verification, Google Workspace, Financial Ledger Administration.
+- **Frontend & Mobile**: React 19, Next.js 16, React Native, Expo, TypeScript, Tailwind CSS, Vite.
+- **Backend & Databases**: PHP 8.2, Laravel 10, Node.js, Express.js, Python, PostgreSQL, Supabase, MySQL, SQLite, Prisma ORM, RESTful APIs.
+- **Network Security & Infrastructure**: Threat Modeling, SIEM & Security Log Auditing, HTTP Security Hardening (CSP, HSTS), LAN/WAN Networking, Linux Administration, Docker, Cloudflare Pages.
+- **Industrial & Operations**: Technical Documentation, SOP Compliance, OHS (K3), 5S Workplace Standards, Microsoft Excel Data Aggregation.
 
-## Verified Credentials & Academic Honors
-1. **Sarjana Komputer (S1 Teknik Informatika)**: STMIK Mardira Indonesia (2021–2025). Graduated with IPK 3.62 / 4.00 (Sangat Memuaskan).
-2. **Google Cybersecurity Professional Certificate (2026)**: Credential verified by Google via Coursera. Modules: Threat Detection, SIEM Log Monitoring, Network Architecture Security, Python for Cybersecurity.
-3. **Sertifikasi Kompetensi BNSP**: Badan Nasional Sertifikasi Profesi (Indonesia National Occupational Standards).
+## Verified Credentials
+1. **Sarjana Komputer (S1 Teknik Informatika)**: STMIK Mardira Indonesia (Jul 2021 – Oct 2025), GPA 3.62 / 4.00.
+2. **Google Cybersecurity Professional Certificate (2026)**: Verified at https://www.coursera.org/account/accomplishments/professional-cert/certificate/LQ1NNIQRM3Q1
+3. **Vocational Competency Certificate (BNSP / UKK Machining Engineering, 2021)**: PT. Indo Integral Sekawan / SMK Mahardhika Batujajar.
 
-## Production Projects
-1. **GadgetVault** (`https://gadget-vault-silk.vercel.app`):
-   - Tech Stack: Next.js 16, Prisma, PostgreSQL, NextAuth v5, Zustand, Zod, Tailwind CSS.
-   - Purpose: Secure, high-craft e-commerce platform for flagship electronics featuring OTP-verified accounts and admin KYC dashboard.
-2. **Surabi Cikal Cisangkan** (`https://surabi-cikal-cisangkan.vercel.app`):
-   - Tech Stack: React, Vite, Tailwind CSS, Motion.
-   - Purpose: Mobile-first culinary platform with one-tap WhatsApp ordering and Google Maps integration for a local traditional business.
-3. **Sistem Kas Masjid AT-Tijaniyah** (`https://sistem-kas-masjid.vercel.app`):
-   - Tech Stack: Laravel 10, Alpine.js, MySQL, Docker.
-   - Purpose: Public transparent ledger dashboard, prayer times automation, and donation management.
-4. **Komik Zynqtoon** (`https://komik-zynqtoon.vercel.app`):
-   - Tech Stack: Next.js, React, Tailwind CSS.
-   - Purpose: High-performance web comic reader with responsive image streaming.
-5. **SaveTok** (`https://savetok.web.id`):
-   - Tech Stack: React, Vite, Express.js, Tailwind CSS.
-   - Purpose: Multilingual (ID/EN/ES) video utility with Schema.org JSON-LD optimization.
+## Engineering Projects (8 Verified Repositories & Deployments)
+1. **SIPK DISDAGIN Kota Bandung** (`https://github.com/Wilhelm-art/disdagin-keuangan-web` | Case study: `https://www.portfolio-adit.web.id/projects/disdagin-keuangan-web`)
+   - Stack: Laravel 10, Supabase PostgreSQL, Tailwind CSS, PHP 8.2.
+   - Outcome: Sub-second municipal budget ledger (0.3s query latency) with Admin/Kadis RBAC and official PDF/Excel exports.
+2. **GadgetVault** (`https://github.com/Wilhelm-art/gadget-vault` | Case study: `https://www.portfolio-adit.web.id/projects/gadget-vault`)
+   - Stack: Next.js 16, Prisma, PostgreSQL, NextAuth v5, Zustand, Zod, Tailwind CSS.
+   - Outcome: Flagship gadget marketplace with OTP registration, admin KYC verification, and hardened CSP/HSTS headers.
+3. **Lacakin** (`https://github.com/Wilhelm-art/lacakin` | Releases: `https://github.com/Wilhelm-art/lacakin/releases/latest`)
+   - Stack: React Native, Expo, Google ML Kit OCR, SQLite, TypeScript, Tailwind CSS.
+   - Outcome: 100% offline-first personal finance app with on-device OCR receipt parsing and biometric lock.
+4. **Meracik Ide** (`https://github.com/Wilhelm-art/meracik-ide` | Case study: `https://www.portfolio-adit.web.id/projects/meracik-ide`)
+   - Stack: React Native, Expo SDK 57, TypeScript, Tailwind CSS, Zustand.
+   - Outcome: Offline-first MSME (UMKM) unit-economics engine with HPP calculator, 3-tier pricing, and daily BEP tracking.
+5. **Surabi Cikal Cisangkan** (`https://surabi-cikal.web.id` | Repo: `https://github.com/Wilhelm-art/surabi-cikal-cisangkan`)
+   - Stack: React, Vite, Tailwind CSS, Framer Motion.
+   - Outcome: Fast mobile-first culinary storefront with digital menu, map integration, and one-tap WhatsApp ordering.
+6. **Sistem Kas Masjid AT-Tijaniyah** (`https://github.com/Wilhelm-art/sistem-kas-masjid` | Case study: `https://www.portfolio-adit.web.id/projects/sistem-kas-masjid`)
+   - Stack: Laravel 10, Alpine.js, MySQL, Docker.
+   - Outcome: Public mosque financial transparency dashboard with cash-basis ledger and automated prayer times.
+7. **Zynqtoon** (`https://zynqtoon.web.id` | Repo: `https://github.com/Wilhelm-art/zqyntoon`)
+   - Stack: Next.js, React, Tailwind CSS.
+   - Outcome: SSR-optimized responsive web comic reading platform.
+8. **SaveTok** (`https://savetok.web.id` | Repo: `https://github.com/Wilhelm-art/savetok`)
+   - Stack: React, Vite, Express.js, Tailwind CSS.
+   - Outcome: Stateless multilingual (ID/EN/ES) HD video downloader with Schema.org JSON-LD SEO.

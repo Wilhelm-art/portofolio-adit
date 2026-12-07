@@ -144,7 +144,7 @@ npm run build
 
 - **Website:** [https://www.portfolio-adit.web.id/](https://www.portfolio-adit.web.id/)
 - **Email:** [adithardiansyah091@gmail.com](mailto:adithardiansyah091@gmail.com)
-- **WhatsApp:** [+62 856-5983-2513](https://wa.me/6285659832513)
+- **Contact Page:** [https://www.portfolio-adit.web.id/contact](https://www.portfolio-adit.web.id/contact)
 - **LinkedIn:** [linkedin.com/in/adit-hardiansyah-surachman-b9aab1315](https://linkedin.com/in/adit-hardiansyah-surachman-b9aab1315/)
 - **GitHub:** [@Wilhelm-art](https://github.com/Wilhelm-art)
 

@@ -1,108 +1,140 @@
-import { useState, useEffect, lazy, Suspense } from 'react';
-
-const HomeContent = lazy(() => import('./HomeContent').then(m => ({ default: m.HomeContent })));
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowDownRight, FileText } from 'lucide-react';
+import { PageHead } from '../components/PageHead';
+import { HomeContent } from './HomeContent';
 
 export function Home() {
-  // Defer below-the-fold heavy bundle to guarantee 100/100 Core Web Vitals on Mobile
-  const [showRest, setShowRest] = useState(() => {
-    if (typeof window !== 'undefined') {
-      if (window.location.hash || window.scrollY > 20 || window.innerHeight > 1100) return true;
-    }
-    return false;
-  });
+  const location = useLocation();
+  const isEnglish = location.pathname === '/en' || location.pathname.startsWith('/en/');
+  const basePath = isEnglish ? '/en' : '';
 
-  useEffect(() => {
-    if (showRest) return;
-    const triggerShow = () => setShowRest(true);
-
-    window.addEventListener('scroll', triggerShow, { passive: true, once: true });
-    window.addEventListener('touchstart', triggerShow, { passive: true, once: true });
-    window.addEventListener('pointerdown', triggerShow, { passive: true, once: true });
-    window.addEventListener('wheel', triggerShow, { passive: true, once: true });
-    window.addEventListener('keydown', triggerShow, { passive: true, once: true });
-
-    return () => {
-      window.removeEventListener('scroll', triggerShow);
-      window.removeEventListener('touchstart', triggerShow);
-      window.removeEventListener('pointerdown', triggerShow);
-      window.removeEventListener('wheel', triggerShow);
-      window.removeEventListener('keydown', triggerShow);
-    };
-  }, [showRest]);
+  const pageTitle = 'Adit Hardiansyah Surachman | Software Engineer & Network Security';
+  const pageDesc = isEnglish
+    ? 'Official portfolio of Adit Hardiansyah Surachman. B.S. in Informatics Engineering (GPA 3.62), Google Cybersecurity & BNSP certified. Full-stack web, mobile, and network security.'
+    : 'Portofolio resmi Adit Hardiansyah Surachman. Lulusan S1 Teknik Informatika STMIK Mardira Indonesia (IPK 3.62) dengan sertifikasi Google Cybersecurity dan BNSP. Spesialis full-stack web, aplikasi mobile, dan keamanan jaringan.';
 
   return (
-    <div className="relative z-10 w-full overflow-x-hidden">
-      {/* 1. HERO SECTION */}
-      <section 
-        id="hero" 
-        className="relative w-full h-screen min-h-[640px] max-h-[1050px] flex items-center justify-center overflow-hidden select-none"
-      >
-        <h1 className="sr-only">Adit Hardiansyah Surachman - Software Engineer &amp; Network Security Specialist</h1>
-        
-        {/* High-Performance Radial Glow without heavy Gaussian filters */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-[radial-gradient(circle,rgba(93,157,248,0.12)_0%,transparent_70%)] pointer-events-none -z-10" />
-        
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none -z-10">
-          <div className="w-[300px] sm:w-[380px] md:w-[460px] h-[300px] sm:h-[380px] md:h-[460px] rounded-full border border-white/[0.06] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
-          <div className="hidden sm:block w-[500px] md:w-[760px] h-[500px] md:h-[760px] rounded-full border border-white/[0.04] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
-          <div className="hidden sm:block w-[740px] md:w-[1100px] h-[740px] md:h-[1100px] rounded-full border border-white/[0.025] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
-        </div>
+    <>
+      <PageHead title={pageTitle} description={pageDesc} />
 
-        <div 
-          aria-hidden="true" 
-          className="absolute top-1/2 -translate-y-1/2 left-0 w-full overflow-hidden pointer-events-none z-0 [contain:paint_layout]"
+      <div className="relative w-full overflow-x-hidden">
+        {/* 1. EDITORIAL ASYMMETRIC HERO SECTION */}
+        <section
+          id="hero"
+          className="relative w-full pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 border-b border-[var(--color-border-subtle)]"
         >
-          <div className="animate-marquee flex items-center">
-            <span className="text-stroke-outline text-7xl sm:text-9xl md:text-[14vw] font-black tracking-tight uppercase whitespace-nowrap px-4 font-display">
-              ADIT HARDIANSYAH &bull;
-            </span>
-            <span className="text-stroke-outline text-7xl sm:text-9xl md:text-[14vw] font-black tracking-tight uppercase whitespace-nowrap px-4 font-display">
-              ADIT HARDIANSYAH &bull;
-            </span>
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left Column: Clear Identity, Value Prop, Primary & Secondary Actions */}
+              <div className="lg:col-span-7 space-y-6">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[var(--color-canvas-900)] border border-[var(--color-border-subtle)] text-xs font-mono text-[var(--color-accent)]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-status-ok)] shrink-0" aria-hidden="true" />
+                  <span>Software Engineer &amp; Network Security</span>
+                </div>
+
+                <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-semibold font-display tracking-tight leading-[1.08] text-[var(--color-paper-50)]">
+                  Adit Hardiansyah Surachman
+                </h1>
+
+                <p className="text-base sm:text-lg text-[var(--color-stone-muted)] leading-relaxed max-w-xl">
+                  {isEnglish
+                    ? 'Building reliable full-stack web systems, offline-first mobile apps, and hardened network infrastructure—from municipal treasuries to local business tools.'
+                    : 'Membangun sistem web full-stack, aplikasi mobile offline-first, dan infrastruktur jaringan yang teruji—dari buku kas daerah hingga perangkat bisnis UMKM.'}
+                </p>
+
+                {/* Primary & Secondary Actions */}
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <a
+                    href="#work"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--color-paper-50)] text-[var(--color-canvas-950)] hover:opacity-90 text-sm font-medium transition-opacity active:scale-[0.98]"
+                  >
+                    <span>{isEnglish ? 'Explore Work' : 'Lihat Karya'}</span>
+                    <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
+
+                  <Link
+                    to={`${basePath}/resume`}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-canvas-900)] hover:bg-[var(--color-canvas-850)] text-[var(--color-paper-50)] text-sm font-medium transition-colors active:scale-[0.98]"
+                  >
+                    <FileText className="w-4 h-4 text-[var(--color-stone-muted)]" aria-hidden="true" />
+                    <span>{isEnglish ? 'View Resume' : 'Lihat Resume'}</span>
+                  </Link>
+                </div>
+
+                {/* Verified Credentials Summary Bar */}
+                <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-[var(--color-border-subtle)] tabular-nums">
+                  <div>
+                    <dt className="text-[11px] font-mono text-[var(--color-stone-subtle)]">
+                      {isEnglish ? 'Degree' : 'Pendidikan'}
+                    </dt>
+                    <dd className="text-sm font-medium text-[var(--color-paper-50)] mt-0.5">
+                      {isEnglish ? 'B.S. GPA 3.62' : 'S1 · IPK 3.62'}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[11px] font-mono text-[var(--color-stone-subtle)]">
+                      {isEnglish ? 'Security' : 'Keamanan'}
+                    </dt>
+                    <dd className="text-sm font-medium text-[var(--color-paper-50)] mt-0.5">
+                      Google Cyber
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[11px] font-mono text-[var(--color-stone-subtle)]">
+                      {isEnglish ? 'Shipped' : 'Proyek'}
+                    </dt>
+                    <dd className="text-sm font-medium text-[var(--color-paper-50)] mt-0.5">
+                      {isEnglish ? '8 Systems' : '8 Sistem'}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[11px] font-mono text-[var(--color-stone-subtle)]">
+                      {isEnglish ? 'Based in' : 'Domisili'}
+                    </dt>
+                    <dd className="text-sm font-medium text-[var(--color-paper-50)] mt-0.5">
+                      Bandung, ID
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              {/* Right Column: Clean Editorial Portrait Frame */}
+              <div className="lg:col-span-5 flex justify-center lg:justify-end">
+                <div className="relative w-full max-w-sm rounded-2xl bg-[var(--color-canvas-900)] border border-[var(--color-border-subtle)] overflow-hidden pt-6 px-4">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-[var(--color-stone-subtle)] pb-4 border-b border-[var(--color-border-subtle)] mb-4">
+                    <span>Bandung, Jawa Barat</span>
+                    <span className="text-[var(--color-status-ok)]">
+                      {isEnglish ? 'Available' : 'Tersedia'}
+                    </span>
+                  </div>
+                  <div className="relative flex justify-center items-end h-[340px] sm:h-[400px] overflow-hidden">
+                    <picture>
+                      <source media="(max-width: 640px)" srcSet="/assets/profile-cutout-sm.webp" type="image/webp" />
+                      <source srcSet="/assets/profile-cutout.webp" type="image/webp" />
+                      <img
+                        src="/assets/profile-cutout.webp"
+                        alt="Adit Hardiansyah Surachman"
+                        loading="eager"
+                        fetchPriority="high"
+                        width="480"
+                        height="640"
+                        className="w-auto h-full max-h-[390px] object-contain object-bottom"
+                      />
+                    </picture>
+                    <div
+                      className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[var(--color-canvas-900)] via-[var(--color-canvas-900)]/60 to-transparent pointer-events-none"
+                      aria-hidden="true"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
+        </section>
 
-        {/* Bottom Ambient Glow using Radial Gradient */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-[360px] sm:w-[480px] h-[260px] sm:h-[340px] bg-[radial-gradient(ellipse_at_bottom,rgba(93,157,248,0.16)_0%,transparent_75%)] pointer-events-none z-0" />
-
-        <div className="absolute inset-x-0 bottom-0 flex justify-center items-end pointer-events-none z-10 overflow-hidden">
-          <picture>
-            <source media="(max-width: 640px)" srcSet="/assets/profile-cutout-sm.webp" type="image/webp" />
-            <source srcSet="/assets/profile-cutout.webp" type="image/webp" />
-            <img 
-              src="/assets/profile-cutout-sm.webp" 
-              alt="Adit Hardiansyah Surachman" 
-              loading="eager"
-              fetchPriority="high"
-              width="480"
-              height="640"
-              className="w-auto h-[62vh] sm:h-[72vh] md:h-[78vh] max-h-[760px] object-contain object-bottom sm:drop-shadow-[0_20px_50px_rgba(0,0,0,0.9)]"
-            />
-          </picture>
-          <div className="absolute inset-x-0 bottom-0 h-20 sm:h-28 bg-gradient-to-t from-[var(--color-canvas-950)] via-[var(--color-canvas-950)]/70 to-transparent pointer-events-none" />
-        </div>
-
-        <div className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 pointer-events-auto">
-          <span className="px-4 py-1.5 rounded-full bg-[var(--color-canvas-900)]/80 backdrop-blur-md border border-white/15 text-[11px] font-mono tracking-widest text-[var(--color-paper-50)] uppercase shadow-lg flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] animate-pulse" />
-            SOFTWARE ENGINEER &amp; NETWORK SECURITY
-          </span>
-        </div>
-
-        <div className="hidden lg:flex absolute right-8 bottom-10 z-20 flex-col items-center gap-3 pointer-events-none select-none">
-          <div className="w-[1px] h-12 bg-gradient-to-b from-transparent via-white/30 to-[var(--color-accent)] animate-pulse" />
-          <span className="text-[10px] font-mono tracking-widest uppercase text-[var(--color-stone-muted)] [writing-mode:vertical-rl]">
-            SCROLL DOWN
-          </span>
-        </div>
-      </section>
-
-      {/* Deferred Below-The-Fold Sections */}
-      {showRest && (
-        <Suspense fallback={null}>
-          <HomeContent />
-        </Suspense>
-      )}
-    </div>
+        {/* Full Below-the-Fold Sections Rendered Immediately for Users & Crawlers */}
+        <HomeContent />
+      </div>
+    </>
   );
 }

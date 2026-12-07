@@ -1,23 +1,27 @@
 # Adit Hardiansyah Surachman (Portfolio)
 
-> Software Engineer & Network Security Specialist based in Bandung, West Java, Indonesia. Computer Science graduate from STMIK Mardira Indonesia (GPA 3.62/4.00, Sangat Memuaskan) with verified Google Cybersecurity and national BNSP certifications.
+> Software Engineer & Network Security Specialist based in Bandung, West Java, Indonesia. Bachelor of Computer Science graduate from STMIK Mardira Indonesia (GPA 3.62/4.00, Sangat Memuaskan) with verified Google Cybersecurity Professional Certificate and national BNSP / UKK technical certification.
 
 ## Core Navigation
 
-- [Home](https://www.portfolio-adit.web.id/): Official portfolio homepage, biography, core qualifications, and featured case studies.
-- [About Profile](https://www.portfolio-adit.web.id/about): In-depth background, formal education, verified credential links, and work history.
-- [Projects Archive](https://www.portfolio-adit.web.id/projects): Case studies, architectural problems, solutions, and live production links.
-- [Curriculum Vitae](https://www.portfolio-adit.web.id/resume): Formal CV and downloadable Indonesian & English resume documents.
-- [Contact Channels](https://www.portfolio-adit.web.id/contact): Direct email, verified WhatsApp, and professional profiles.
+- [Home (ID)](https://www.portfolio-adit.web.id/): Official portfolio homepage, engineering capabilities, featured projects, and credentials.
+- [Home (EN)](https://www.portfolio-adit.web.id/en): English version of the official portfolio.
+- [About Profile](https://www.portfolio-adit.web.id/about): Education, career timeline, verified credential links, and technical disciplines.
+- [Projects Archive](https://www.portfolio-adit.web.id/projects): Complete archive of 8 full-stack web, mobile, and system case studies.
+- [Curriculum Vitae](https://www.portfolio-adit.web.id/resume): Interactive ATS resume and downloadable Indonesian & English authentic PDF CV.
+- [Contact Channels](https://www.portfolio-adit.web.id/contact): Direct email composer and verified professional links.
 
-## Featured Production Projects
+## Featured Production Projects & Case Studies
 
-- [GadgetVault](https://gadget-vault-seven.vercel.app/): Premium e-commerce marketplace for flagship gadgets built with Next.js, Prisma, and PostgreSQL.
-- [Surabi Cikal Cisangkan](https://surabi-cikal-cisangkan.vercel.app/): Digital storefront and catalog for an authentic culinary business built with React and Vite.
-- [Sistem Kas Masjid AT-Tijaniyah](https://github.com/Wilhelm-art/kas-masjid-tijaniyah): Public financial ledger and prayer schedule widget built with Laravel 10 and MySQL.
-- [SaveTok](https://savetok-frontend.vercel.app/): High-performance, no-watermark video utility built with React, Vite, and Express.js.
-- [Komik Zynqtoon](https://zynqtoon.vercel.app/): Comic and webtoon reading platform with smooth reader mode built with Next.js.
+- [SIPK DISDAGIN Kota Bandung](https://www.portfolio-adit.web.id/projects/disdagin-keuangan-web) ([GitHub](https://github.com/Wilhelm-art/disdagin-keuangan-web)): Municipal budget & treasury ledger built with Laravel 10 and Supabase PostgreSQL (0.3s latency, 40% faster reporting).
+- [GadgetVault](https://www.portfolio-adit.web.id/projects/gadget-vault) ([GitHub](https://github.com/Wilhelm-art/gadget-vault)): Verified flagship gadget marketplace built with Next.js 16, Prisma, PostgreSQL, NextAuth v5, and KYC admin workflow.
+- [Lacakin](https://www.portfolio-adit.web.id/projects/lacakin) ([Releases](https://github.com/Wilhelm-art/lacakin/releases/latest)): 100% offline-first personal finance & on-device Google ML Kit OCR receipt scanner built with React Native, Expo, and SQLite.
+- [Meracik Ide](https://www.portfolio-adit.web.id/projects/meracik-ide) ([GitHub](https://github.com/Wilhelm-art/meracik-ide)): Offline-first MSME (UMKM) business calculation engine (HPP, 3-tier pricing, BEP) built with React Native & TypeScript.
+- [Surabi Cikal Cisangkan](https://www.portfolio-adit.web.id/projects/surabi-cikal-cisangkan) ([Live Site](https://surabi-cikal.web.id)): Mobile-first digital storefront with WhatsApp ordering built with React and Vite.
+- [Sistem Kas Masjid AT-Tijaniyah](https://www.portfolio-adit.web.id/projects/sistem-kas-masjid) ([GitHub](https://github.com/Wilhelm-art/sistem-kas-masjid)): Public financial transparency ledger and prayer-time dashboard built with Laravel 10, MySQL, and Docker.
+- [Zynqtoon](https://www.portfolio-adit.web.id/projects/komik-zynqtoon) ([Live Site](https://zynqtoon.web.id)): SSR-optimized web comic reader built with Next.js and Tailwind CSS.
+- [SaveTok](https://www.portfolio-adit.web.id/projects/savetok) ([Live Site](https://savetok.web.id)): Stateless multilingual HD video downloader utility built with React, Vite, and Express.js.
 
 ## Extended Documentation for LLMs
 
-- [Full Context Documentation](https://www.portfolio-adit.web.id/llms-full.txt): Complete technical architecture, skills taxonomy, and career timeline for generative AI search crawlers.
+- [Full Context Documentation](https://www.portfolio-adit.web.id/llms-full.txt): Complete technical architecture, verified work history, skills taxonomy, and career timeline for generative AI search engines.

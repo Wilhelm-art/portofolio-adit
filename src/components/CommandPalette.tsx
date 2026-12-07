@@ -1,34 +1,142 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
-import { 
-  Search, 
-  X, 
-  ExternalLink, 
-  Copy, 
-  Check, 
-  FileText, 
-  Github, 
-  Mail, 
-  MessageSquare, 
-  Code2, 
-  ShieldCheck, 
-  GraduationCap,
+import {
+  Search,
+  X,
+  ExternalLink,
+  Copy,
+  Check,
+  FileText,
+  Github,
+  Mail,
+  MessageSquare,
   Layers,
-  ArrowRight
+  ArrowRight,
+  User,
 } from 'lucide-react';
 import { projects } from '../data';
 
+interface PaletteItem {
+  id: string;
+  label: string;
+  sublabel?: string;
+  section: 'actions' | 'pages' | 'projects';
+  badge?: string;
+  icon: 'mail' | 'resume' | 'github' | 'contact' | 'projects' | 'about' | 'project';
+  onSelect: () => void;
+}
+
 export function CommandPalette() {
-  const { i18n } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(true);
   const [query, setQuery] = useState('');
   const [copied, setCopied] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const isEnglish = location.pathname.startsWith('/en');
+  const isEnglish = location.pathname === '/en' || location.pathname.startsWith('/en/');
   const basePath = isEnglish ? '/en' : '';
+
+  const handleClose = () => {
+    setIsOpen(false);
+  };
+
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText('adithardiansyah091@gmail.com');
+    setCopied(true);
+    setTimeout(() => {
+      setCopied(false);
+      handleClose();
+    }, 1000);
+  };
+
+  const handleNavigate = (path: string) => {
+    handleClose();
+    navigate(path);
+  };
+
+  const allItems: PaletteItem[] = useMemo(() => {
+    const q = query.trim().toLowerCase();
+
+    const actions: PaletteItem[] = [
+      {
+        id: 'copy-email',
+        label: isEnglish ? 'Copy email address (adithardiansyah091@gmail.com)' : 'Salin alamat email (adithardiansyah091@gmail.com)',
+        section: 'actions',
+        icon: 'mail',
+        onSelect: handleCopyEmail,
+      },
+      {
+        id: 'open-resume',
+        label: isEnglish ? 'View & download resume PDF' : 'Lihat & unduh resume PDF',
+        section: 'actions',
+        icon: 'resume',
+        onSelect: () => handleNavigate(`${basePath}/resume`),
+      },
+      {
+        id: 'open-contact',
+        label: isEnglish ? 'Open contact page' : 'Buka halaman kontak',
+        section: 'actions',
+        icon: 'contact',
+        onSelect: () => handleNavigate(`${basePath}/contact`),
+      },
+      {
+        id: 'open-github',
+        label: isEnglish ? 'Open GitHub profile' : 'Buka profil GitHub',
+        section: 'actions',
+        icon: 'github',
+        onSelect: () => {
+          window.open('https://github.com/Wilhelm-art', '_blank', 'noopener,noreferrer');
+          handleClose();
+        },
+      },
+    ];
+
+    const pages: PaletteItem[] = [
+      {
+        id: 'nav-projects',
+        label: isEnglish ? 'Projects archive' : 'Arsip proyek',
+        section: 'pages',
+        icon: 'projects',
+        onSelect: () => handleNavigate(`${basePath}/projects`),
+      },
+      {
+        id: 'nav-about',
+        label: isEnglish ? 'About & background' : 'Tentang & latar belakang',
+        section: 'pages',
+        icon: 'about',
+        onSelect: () => handleNavigate(`${basePath}/about`),
+      },
+    ];
+
+    const projectItems: PaletteItem[] = projects.map((p) => ({
+      id: `proj-${p.id}`,
+      label: p.title,
+      sublabel: isEnglish ? p.tagline : (p.taglineId || p.tagline),
+      badge: p.category || 'web',
+      section: 'projects',
+      icon: 'project',
+      onSelect: () => handleNavigate(`${basePath}/projects/${p.id}`),
+    }));
+
+    const combined = [...actions, ...pages, ...projectItems];
+    if (!q) return combined;
+
+    return combined.filter((item) => {
+      if (item.label.toLowerCase().includes(q)) return true;
+      if (item.sublabel && item.sublabel.toLowerCase().includes(q)) return true;
+      if (item.section === 'projects') {
+        const proj = projects.find((p) => `proj-${p.id}` === item.id);
+        return proj?.stack.some((s) => s.toLowerCase().includes(q)) || proj?.category?.toLowerCase().includes(q);
+      }
+      return false;
+    });
+  }, [query, isEnglish, basePath]);
+
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [query, isOpen]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -36,9 +144,22 @@ export function CommandPalette() {
         e.preventDefault();
         setIsOpen((prev) => !prev);
         setQuery('');
+        return;
       }
-      if (e.key === 'Escape' && isOpen) {
+      if (!isOpen) return;
+
+      if (e.key === 'Escape') {
+        e.preventDefault();
         setIsOpen(false);
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setActiveIndex((prev) => (allItems.length ? (prev + 1) % allItems.length : 0));
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setActiveIndex((prev) => (allItems.length ? (prev - 1 + allItems.length) % allItems.length : 0));
+      } else if (e.key === 'Enter' && allItems[activeIndex]) {
+        e.preventDefault();
+        allItems[activeIndex].onSelect();
       }
     };
 
@@ -53,232 +174,138 @@ export function CommandPalette() {
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('toggle-command-palette', handleCustomToggle);
     };
+  }, [isOpen, allItems, activeIndex]);
+
+  useEffect(() => {
+    if (isOpen) {
+      inputRef.current?.focus();
+    }
   }, [isOpen]);
 
   if (!isOpen) return null;
 
-  const handleClose = () => {
-    setIsOpen(false);
-  };
-
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText('adithardiansyah091@gmail.com');
-    setCopied(true);
-    setTimeout(() => {
-      setCopied(false);
-      handleClose();
-    }, 1200);
-  };
-
-  const handleNavigate = (path: string) => {
-    handleClose();
-    if (path.startsWith('#')) {
-      if (location.pathname === '/' || location.pathname === '/en' || location.pathname === '/en/') {
-        const el = document.querySelector(path);
-        el?.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        navigate(`${basePath}/${path}`);
-      }
-    } else {
-      navigate(path);
+  const renderIcon = (type: PaletteItem['icon']) => {
+    const cls = 'w-4 h-4 text-[var(--color-stone-muted)] shrink-0';
+    switch (type) {
+      case 'mail':
+        return <Mail className={cls} />;
+      case 'resume':
+        return <FileText className={cls} />;
+      case 'github':
+        return <Github className={cls} />;
+      case 'contact':
+        return <MessageSquare className={cls} />;
+      case 'about':
+        return <User className={cls} />;
+      default:
+        return <Layers className={cls} />;
     }
   };
 
-  // Filter projects by title, stack, or category
-  const filteredProjects = projects.filter(
-    (p) => 
-      p.title.toLowerCase().includes(query.toLowerCase()) || 
-      p.stack.some(s => s.toLowerCase().includes(query.toLowerCase())) ||
-      (p.category && p.category.toLowerCase().includes(query.toLowerCase()))
-  );
-
   return (
-    <div 
-      className="fixed inset-0 z-50 flex items-start justify-center pt-20 sm:pt-28 px-4 bg-black/75 backdrop-blur-md animate-fadeIn"
+    <div
+      className="fixed inset-0 z-50 flex items-start justify-center pt-20 sm:pt-28 px-4 bg-black/60 backdrop-blur-sm animate-fadeIn"
       onClick={(e) => {
         if (e.target === e.currentTarget) handleClose();
       }}
       role="dialog"
       aria-modal="true"
+      aria-label={isEnglish ? 'Command palette search' : 'Pencarian cepat portofolio'}
     >
-      <div className="w-full max-w-xl bg-[var(--color-canvas-900)] border border-white/20 rounded-2xl shadow-2xl overflow-hidden animate-slideUp">
-        
+      <div className="w-full max-w-xl bg-[var(--color-canvas-900)] border border-[var(--color-border-strong)] rounded-2xl shadow-2xl overflow-hidden animate-slideUp">
         {/* Search Input Bar */}
-        <div className="flex items-center px-4 py-3.5 border-b border-white/10 gap-3">
-          <Search className="w-5 h-5 text-[var(--color-accent)] shrink-0" />
-          <input 
+        <div className="flex items-center px-4 py-3.5 border-b border-[var(--color-border-subtle)] gap-3">
+          <Search className="w-4 h-4 text-[var(--color-accent)] shrink-0" aria-hidden="true" />
+          <input
+            ref={inputRef}
             type="text"
-            autoFocus
-            aria-label="Cari proyek, keahlian, aksi cepat"
+            aria-label={isEnglish ? 'Search projects and actions' : 'Cari proyek dan aksi cepat'}
             data-testid="command-palette-input"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={isEnglish ? "Type to search projects, actions, skills..." : "Cari proyek, keahlian, aksi cepat..."}
-            className="w-full bg-transparent text-sm sm:text-base text-white placeholder-[var(--color-stone-muted)] focus:outline-none font-mono"
+            placeholder={isEnglish ? 'Search projects or actions' : 'Cari proyek atau aksi'}
+            className="w-full bg-transparent text-sm text-[var(--color-paper-50)] placeholder-[var(--color-stone-subtle)] focus:outline-none font-mono"
           />
           {query && (
-            <button 
-              type="button" 
+            <button
+              type="button"
               onClick={() => setQuery('')}
-              className="text-[var(--color-stone-muted)] hover:text-white"
+              aria-label={isEnglish ? 'Clear search' : 'Hapus pencarian'}
+              className="text-[var(--color-stone-muted)] hover:text-[var(--color-paper-50)] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           )}
-          <kbd className="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono text-[var(--color-stone-muted)] bg-white/5 border border-white/10 rounded">
-            ESC
+          <kbd className="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono text-[var(--color-stone-muted)] bg-[var(--color-canvas-850)] border border-[var(--color-border-subtle)] rounded">
+            Esc
           </kbd>
         </div>
 
         {/* Results List */}
-        <div className="max-h-[60vh] overflow-y-auto p-3 space-y-4">
-          
-          {/* Quick Actions */}
-          <div>
-            <div className="px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-[var(--color-accent)] font-semibold">
-              {isEnglish ? "Quick Actions" : "Aksi Cepat"}
+        <div className="max-h-[60vh] overflow-y-auto p-2 space-y-1" role="listbox">
+          {allItems.length === 0 ? (
+            <div className="px-4 py-8 text-center text-xs font-mono text-[var(--color-stone-muted)]">
+              {isEnglish ? 'No matching results found' : 'Tidak ada hasil yang cocok'}
             </div>
-            <div className="space-y-1 mt-1">
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-mono text-left hover:bg-white/5 text-[var(--color-paper-50)] transition-colors group"
-              >
-                <div className="flex items-center gap-3">
-                  <Mail className="w-4 h-4 text-[var(--color-stone-muted)] group-hover:text-[var(--color-accent)]" />
-                  <span>{isEnglish ? "Copy Email Address" : "Salin Alamat Email"} (adithardiansyah091@gmail.com)</span>
-                </div>
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-[var(--color-stone-muted)]" />}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleNavigate(`${basePath}/resume`)}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-mono text-left hover:bg-white/5 text-[var(--color-paper-50)] transition-colors group"
-              >
-                <div className="flex items-center gap-3">
-                  <FileText className="w-4 h-4 text-[var(--color-stone-muted)] group-hover:text-[var(--color-accent)]" />
-                  <span>{isEnglish ? "View & Download Resume PDF" : "Lihat & Unduh Resume PDF"}</span>
-                </div>
-                <ArrowRight className="w-3.5 h-3.5 text-[var(--color-stone-muted)]" />
-              </button>
-
-              <a
-                href="https://github.com/Wilhelm-art"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-mono text-left hover:bg-white/5 text-[var(--color-paper-50)] transition-colors group"
-              >
-                <div className="flex items-center gap-3">
-                  <Github className="w-4 h-4 text-[var(--color-stone-muted)] group-hover:text-[var(--color-accent)]" />
-                  <span>{isEnglish ? "Open GitHub Profile" : "Buka Profil GitHub"}</span>
-                </div>
-                <ExternalLink className="w-3.5 h-3.5 text-[var(--color-stone-muted)]" />
-              </a>
-
-              <a
-                href="https://wa.me/6285659832513"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-mono text-left hover:bg-white/5 text-[var(--color-paper-50)] transition-colors group"
-              >
-                <div className="flex items-center gap-3">
-                  <MessageSquare className="w-4 h-4 text-[var(--color-stone-muted)] group-hover:text-[var(--color-accent)]" />
-                  <span>{isEnglish ? "Direct WhatsApp Chat" : "Kirim WhatsApp Langsung"}</span>
-                </div>
-                <ExternalLink className="w-3.5 h-3.5 text-[var(--color-stone-muted)]" />
-              </a>
-            </div>
-          </div>
-
-          {/* Navigation Sections */}
-          <div>
-            <div className="px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-[var(--color-accent)] font-semibold">
-              {isEnglish ? "Page Navigation" : "Navigasi Halaman"}
-            </div>
-            <div className="grid grid-cols-2 gap-1 mt-1">
-              <button
-                type="button"
-                onClick={() => handleNavigate('#work')}
-                className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-mono text-left hover:bg-white/5 text-[var(--color-paper-50)] transition-colors"
-              >
-                <Layers className="w-3.5 h-3.5 text-[var(--color-stone-muted)]" />
-                <span>Work Gallery</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNavigate('#what-i-can-do')}
-                className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-mono text-left hover:bg-white/5 text-[var(--color-paper-50)] transition-colors"
-              >
-                <Code2 className="w-3.5 h-3.5 text-[var(--color-stone-muted)]" />
-                <span>What I Can Do</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNavigate('#about')}
-                className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-mono text-left hover:bg-white/5 text-[var(--color-paper-50)] transition-colors"
-              >
-                <GraduationCap className="w-3.5 h-3.5 text-[var(--color-stone-muted)]" />
-                <span>About Me</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNavigate('#awards')}
-                className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-mono text-left hover:bg-white/5 text-[var(--color-paper-50)] transition-colors"
-              >
-                <ShieldCheck className="w-3.5 h-3.5 text-[var(--color-stone-muted)]" />
-                <span>Awards &amp; Certs</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Projects List */}
-          <div>
-            <div className="px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-[var(--color-accent)] font-semibold flex items-center justify-between">
-              <span>{isEnglish ? "Projects" : "Proyek Rekayasa"}</span>
-              <span className="text-[var(--color-stone-muted)] font-normal">{filteredProjects.length} items</span>
-            </div>
-            <div className="space-y-1 mt-1">
-              {filteredProjects.map((p) => (
+          ) : (
+            allItems.map((item, idx) => {
+              const isActive = idx === activeIndex;
+              return (
                 <button
-                  key={p.id}
+                  key={item.id}
                   type="button"
-                  onClick={() => handleNavigate(`${basePath}/projects/${p.id}`)}
-                  className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left hover:bg-white/5 transition-colors group"
+                  role="option"
+                  aria-selected={isActive}
+                  onMouseEnter={() => setActiveIndex(idx)}
+                  onClick={item.onSelect}
+                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left transition-colors cursor-pointer ${
+                    isActive
+                      ? 'bg-[var(--color-surface-ghost-hover)] text-[var(--color-paper-50)]'
+                      : 'text-[var(--color-paper-50)] hover:bg-[var(--color-surface-ghost)]'
+                  }`}
                 >
-                  <div>
-                    <div className="text-xs font-bold font-display text-white group-hover:text-[var(--color-accent)] transition-colors">
-                      {p.title}
-                    </div>
-                    <div className="text-[11px] text-[var(--color-stone-muted)] truncate max-w-sm sm:max-w-md">
-                      {p.tagline}
+                  <div className="flex items-center gap-3 min-w-0">
+                    {renderIcon(item.icon)}
+                    <div className="min-w-0">
+                      <div className="text-xs font-medium text-[var(--color-paper-50)] truncate">
+                        {item.label}
+                      </div>
+                      {item.sublabel && (
+                        <div className="text-[11px] text-[var(--color-stone-muted)] truncate">
+                          {item.sublabel}
+                        </div>
+                      )}
                     </div>
                   </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                    <span className="px-2 py-0.5 text-[9px] font-mono text-[var(--color-stone-subtle)] bg-white/5 rounded">
-                      {p.category || 'tech'}
-                    </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[var(--color-stone-muted)] group-hover:text-white transition-colors" />
+                  <div className="flex items-center gap-2 shrink-0 ml-3">
+                    {item.badge && (
+                      <span className="px-2 py-0.5 text-[10px] font-mono text-[var(--color-stone-muted)] bg-[var(--color-canvas-850)] border border-[var(--color-border-subtle)] rounded">
+                        {item.badge}
+                      </span>
+                    )}
+                    {item.id === 'copy-email' ? (
+                      copied ? <Check className="w-3.5 h-3.5 text-[var(--color-status-ok)]" /> : <Copy className="w-3.5 h-3.5 text-[var(--color-stone-muted)]" />
+                    ) : item.icon === 'github' ? (
+                      <ExternalLink className="w-3.5 h-3.5 text-[var(--color-stone-muted)]" />
+                    ) : (
+                      <ArrowRight className="w-3.5 h-3.5 text-[var(--color-stone-muted)]" />
+                    )}
                   </div>
                 </button>
-              ))}
-            </div>
-          </div>
-
+              );
+            })
+          )}
         </div>
 
         {/* Footer info bar */}
-        <div className="px-4 py-2.5 bg-black/40 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-[var(--color-stone-muted)]">
-          <span>Navigate with mouse or keyboard</span>
-          <div className="flex items-center gap-2">
-            <span>Press</span>
-            <kbd className="px-1.5 py-0.5 bg-white/10 text-white rounded text-[10px]">Ctrl</kbd>
+        <div className="px-4 py-2.5 bg-[var(--color-canvas-850)] border-t border-[var(--color-border-subtle)] flex items-center justify-between text-[11px] font-mono text-[var(--color-stone-muted)]">
+          <span>{isEnglish ? 'Use ↑ ↓ and Enter to navigate' : 'Gunakan ↑ ↓ dan Enter untuk navigasi'}</span>
+          <div className="flex items-center gap-1.5">
+            <kbd className="px-1.5 py-0.5 bg-[var(--color-canvas-900)] border border-[var(--color-border-subtle)] text-[var(--color-paper-50)] rounded text-[10px]">Ctrl</kbd>
             <span>+</span>
-            <kbd className="px-1.5 py-0.5 bg-white/10 text-white rounded text-[10px]">K</kbd>
-            <span>anytime</span>
+            <kbd className="px-1.5 py-0.5 bg-[var(--color-canvas-900)] border border-[var(--color-border-subtle)] text-[var(--color-paper-50)] rounded text-[10px]">K</kbd>
           </div>
         </div>
-
       </div>
     </div>
   );
