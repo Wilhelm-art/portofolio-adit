@@ -1,113 +1,198 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.portfolio-adit.web.id/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.portfolio-adit.web.id/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.portfolio-adit.web.id/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.portfolio-adit.web.id/"/>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.portfolio-adit.web.id/en</loc>
-    <lastmod>2026-09-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.portfolio-adit.web.id/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.portfolio-adit.web.id/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.portfolio-adit.web.id/"/>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.portfolio-adit.web.id/about</loc>
-    <lastmod>2026-09-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.portfolio-adit.web.id/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.portfolio-adit.web.id/en/about"/>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.portfolio-adit.web.id/en/about</loc>
-    <lastmod>2026-09-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.portfolio-adit.web.id/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.portfolio-adit.web.id/en/about"/>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.portfolio-adit.web.id/projects</loc>
-    <lastmod>2026-09-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.portfolio-adit.web.id/projects"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.portfolio-adit.web.id/en/projects"/>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.portfolio-adit.web.id/en/projects</loc>
-    <lastmod>2026-09-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.portfolio-adit.web.id/projects"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.portfolio-adit.web.id/en/projects"/>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.portfolio-adit.web.id/resume</loc>
-    <lastmod>2026-09-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.portfolio-adit.web.id/resume"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.portfolio-adit.web.id/en/resume"/>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.portfolio-adit.web.id/en/resume</loc>
-    <lastmod>2026-09-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.portfolio-adit.web.id/resume"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.portfolio-adit.web.id/en/resume"/>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.portfolio-adit.web.id/contact</loc>
-    <lastmod>2026-09-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.portfolio-adit.web.id/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.portfolio-adit.web.id/en/contact"/>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.portfolio-adit.web.id/en/contact</loc>
-    <lastmod>2026-09-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.portfolio-adit.web.id/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.portfolio-adit.web.id/en/contact"/>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.portfolio-adit.web.id/projects/disdagin-keuangan-web</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.portfolio-adit.web.id/projects/disdagin-keuangan-web"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.portfolio-adit.web.id/en/projects/disdagin-keuangan-web"/>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.portfolio-adit.web.id/en/projects/disdagin-keuangan-web</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.portfolio-adit.web.id/projects/disdagin-keuangan-web"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.portfolio-adit.web.id/en/projects/disdagin-keuangan-web"/>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.portfolio-adit.web.id/projects/gadget-vault</loc>
-    <lastmod>2026-09-21</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.portfolio-adit.web.id/projects/surabi-cikal-cisangkan</loc>
-    <lastmod>2026-09-21</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.portfolio-adit.web.id/projects/sistem-kas-masjid</loc>
-    <lastmod>2026-09-21</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.portfolio-adit.web.id/projects/komik-zynqtoon</loc>
-    <lastmod>2026-09-21</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.portfolio-adit.web.id/projects/savetok</loc>
-    <lastmod>2026-09-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.portfolio-adit.web.id/projects/gadget-vault"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.portfolio-adit.web.id/en/projects/gadget-vault"/>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.portfolio-adit.web.id/en/projects/gadget-vault</loc>
-    <lastmod>2026-09-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.portfolio-adit.web.id/projects/gadget-vault"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.portfolio-adit.web.id/en/projects/gadget-vault"/>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.portfolio-adit.web.id/projects/lacakin</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.portfolio-adit.web.id/projects/lacakin"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.portfolio-adit.web.id/en/projects/lacakin"/>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.portfolio-adit.web.id/en/projects/lacakin</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.portfolio-adit.web.id/projects/lacakin"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.portfolio-adit.web.id/en/projects/lacakin"/>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.portfolio-adit.web.id/projects/meracik-ide</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.portfolio-adit.web.id/projects/meracik-ide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.portfolio-adit.web.id/en/projects/meracik-ide"/>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.portfolio-adit.web.id/en/projects/meracik-ide</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.portfolio-adit.web.id/projects/meracik-ide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.portfolio-adit.web.id/en/projects/meracik-ide"/>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.portfolio-adit.web.id/projects/surabi-cikal-cisangkan</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.portfolio-adit.web.id/projects/surabi-cikal-cisangkan"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.portfolio-adit.web.id/en/projects/surabi-cikal-cisangkan"/>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.portfolio-adit.web.id/en/projects/surabi-cikal-cisangkan</loc>
-    <lastmod>2026-09-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.portfolio-adit.web.id/projects/surabi-cikal-cisangkan"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.portfolio-adit.web.id/en/projects/surabi-cikal-cisangkan"/>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.portfolio-adit.web.id/projects/sistem-kas-masjid</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.portfolio-adit.web.id/projects/sistem-kas-masjid"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.portfolio-adit.web.id/en/projects/sistem-kas-masjid"/>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.portfolio-adit.web.id/en/projects/sistem-kas-masjid</loc>
-    <lastmod>2026-09-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.portfolio-adit.web.id/projects/sistem-kas-masjid"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.portfolio-adit.web.id/en/projects/sistem-kas-masjid"/>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.portfolio-adit.web.id/projects/komik-zynqtoon</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.portfolio-adit.web.id/projects/komik-zynqtoon"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.portfolio-adit.web.id/en/projects/komik-zynqtoon"/>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.portfolio-adit.web.id/en/projects/komik-zynqtoon</loc>
-    <lastmod>2026-09-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.portfolio-adit.web.id/projects/komik-zynqtoon"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.portfolio-adit.web.id/en/projects/komik-zynqtoon"/>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.portfolio-adit.web.id/projects/savetok</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.portfolio-adit.web.id/projects/savetok"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.portfolio-adit.web.id/en/projects/savetok"/>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.portfolio-adit.web.id/en/projects/savetok</loc>
-    <lastmod>2026-09-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.portfolio-adit.web.id/projects/savetok"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.portfolio-adit.web.id/en/projects/savetok"/>
+    <lastmod>2026-12-07</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>

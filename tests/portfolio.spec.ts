@@ -99,7 +99,7 @@ test.describe('Portfolio Critical User Journeys (Slide 5 Suite)', () => {
 
     // Verify friendly fallback UI
     await expect(page.locator('text=Proyek tidak ditemukan')).toBeVisible();
-    const backBtn = page.locator('a[href="/projects"]');
+    const backBtn = page.locator('main a[href="/projects"]');
     await expect(backBtn).toBeVisible();
 
     await backBtn.click();

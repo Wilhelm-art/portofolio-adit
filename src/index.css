@@ -3,9 +3,9 @@
 @theme {
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-serif: "Georgia", "Times New Roman", serif;
-  
+
   --color-canvas-950: #0e1015;
   --color-canvas-900: #15181f;
   --color-canvas-850: #1c202a;
@@ -14,15 +14,27 @@
 
   --color-paper-50: #f1f3f7;
   --color-paper-100: #dce1ea;
-  
-  --color-stone-muted: #949db0;
-  --color-stone-subtle: #98a2b3;
+
+  --color-stone-muted: #9aa4b8;
+  --color-stone-subtle: #7c869c;
   --color-stone-faint: #3c4352;
 
   --color-accent: #5d9df8;
   --color-accent-hover: #4b85db;
+  --color-accent-btn: #2563eb;
+  --color-accent-btn-hover: #1d4ed8;
   --color-accent-muted: rgba(93, 157, 248, 0.12);
   --color-accent-border: rgba(93, 157, 248, 0.28);
+
+  --color-border-subtle: rgba(241, 243, 247, 0.08);
+  --color-border-strong: rgba(241, 243, 247, 0.16);
+  --color-surface-ghost: rgba(241, 243, 247, 0.05);
+  --color-surface-ghost-hover: rgba(241, 243, 247, 0.10);
+  --color-surface-pill: rgba(241, 243, 247, 0.14);
+
+  --color-status-ok: #34d399;
+  --color-status-ok-bg: rgba(52, 211, 153, 0.12);
+  --color-status-ok-border: rgba(52, 211, 153, 0.24);
 }
 
 :root {
@@ -39,24 +51,23 @@ body {
 }
 
 ::selection {
-  background-color: rgba(75, 133, 219, 0.25);
-  color: #ffffff;
+  background-color: rgba(75, 133, 219, 0.28);
+  color: var(--color-paper-50);
 }
 
-/* Crisp Clean Heading Typography */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
   letter-spacing: -0.02em;
   color: var(--color-paper-50);
 }
 
-/* Hairline Precision Borders */
+/* Hairline Precision Borders (Theme-Aware) */
 .border-subtle {
-  border-color: rgba(255, 255, 255, 0.07);
+  border-color: var(--color-border-subtle);
 }
 
 .border-subtle-hover {
-  border-color: rgba(255, 255, 255, 0.15);
+  border-color: var(--color-border-strong);
 }
 
 /* Accessible Keyboard Focus Ring */
@@ -68,61 +79,35 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* Smooth scroll */
 html {
   scroll-behavior: smooth;
 }
 
-/* Fade-in animation for modal backdrop */
+/* Modal & Entrance Motion (Single Ease-Out Curve) */
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 .animate-fadeIn {
-  animation: fadeIn 0.2s ease-out;
+  animation: fadeIn 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Slide up animation */
 @keyframes slideUp {
-  from { opacity: 0; transform: translateY(16px); }
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 .animate-slideUp {
-  animation: slideUp 0.3s ease-out;
-}
-
-/* 3D Perspective container */
-.perspective-1000 {
-  perspective: 1000px;
-}
-
-/* Infinite Marquee Animation */
-@keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
-}
-.animate-marquee {
-  animation: marquee 30s linear infinite;
-  display: flex;
-  width: max-content;
-  contain: layout paint style;
-  transform: translateZ(0);
+  animation: slideUp 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fadeIn,
+  .animate-slideUp {
     animation: none;
   }
-}
-
-/* Hollow Outline Text Stroke */
-.text-stroke-outline {
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.2);
-  color: transparent;
-}
-.text-stroke-outline-strong {
-  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.28);
-  color: transparent;
 }
 
 /* Light Theme Variables & Overrides */
@@ -130,28 +115,31 @@ html.light {
   color-scheme: light;
   --color-canvas-950: #f4f6fa;
   --color-canvas-900: #ffffff;
-  --color-canvas-850: #e9edf5;
-  --color-canvas-800: #dde3ed;
-  --color-canvas-750: #d0d8e4;
+  --color-canvas-850: #edf1f7;
+  --color-canvas-800: #e2e8f0;
+  --color-canvas-750: #cbd5e1;
 
   --color-paper-50: #0f172a;
   --color-paper-100: #1e293b;
-  
-  --color-stone-muted: #64748b;
-  --color-stone-subtle: #475569;
+
+  --color-stone-muted: #475569;
+  --color-stone-subtle: #64748b;
   --color-stone-faint: #cbd5e1;
 
   --color-accent: #2563eb;
   --color-accent-hover: #1d4ed8;
+  --color-accent-btn: #2563eb;
+  --color-accent-btn-hover: #1d4ed8;
   --color-accent-muted: rgba(37, 99, 235, 0.08);
-  --color-accent-border: rgba(37, 99, 235, 0.25);
-}
+  --color-accent-border: rgba(37, 99, 235, 0.24);
 
-html.light .text-stroke-outline {
-  -webkit-text-stroke: 1.5px rgba(15, 23, 42, 0.15);
-  color: transparent;
-}
-html.light .text-stroke-outline-strong {
-  -webkit-text-stroke: 2px rgba(15, 23, 42, 0.22);
-  color: transparent;
+  --color-border-subtle: rgba(15, 23, 42, 0.09);
+  --color-border-strong: rgba(15, 23, 42, 0.18);
+  --color-surface-ghost: rgba(15, 23, 42, 0.04);
+  --color-surface-ghost-hover: rgba(15, 23, 42, 0.08);
+  --color-surface-pill: rgba(15, 23, 42, 0.10);
+
+  --color-status-ok: #047857;
+  --color-status-ok-bg: rgba(4, 120, 87, 0.09);
+  --color-status-ok-border: rgba(4, 120, 87, 0.22);
 }

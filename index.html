@@ -3,20 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Security Headers via Meta Tags -->
-    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: blob:; connect-src 'self' https:; frame-src 'self' https://drive.google.com; object-src 'self'; base-uri 'self';" />
-    <title>Adit Hardiansyah Surachman | Software Engineer & Network Security</title>
+    <title>Adit Hardiansyah Surachman | Software Engineer &amp; Network Security</title>
+    <!-- Prevent Flash of Wrong Theme (Light/Dark) -->
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.add('light');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <!-- Favicon & Brand Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <!-- Performance Preloads -->
+    <link rel="preload" as="font" href="/fonts/plus-jakarta-sans.woff2" type="font/woff2" crossorigin />
+    <link rel="preload" as="font" href="/fonts/jetbrains-mono.woff2" type="font/woff2" crossorigin />
     <link rel="preload" as="image" href="/assets/profile-cutout-sm.webp" media="(max-width: 640px)" fetchpriority="high" type="image/webp" />
     <link rel="preload" as="image" href="/assets/profile-cutout.webp" media="(min-width: 641px)" fetchpriority="high" type="image/webp" />
     <link rel="ai-catalog" type="application/json" href="/.well-known/ai-catalog.json" />
-    <!-- Critical CSS for Instant Zero-FCP Dark Canvas Paint -->
+    <!-- Critical CSS for Instant Zero-FCP Canvas Paint & Self-Hosted Fonts -->
     <style>
       @font-face {
         font-family: 'Plus Jakarta Sans';
@@ -26,21 +35,33 @@
         src: url('/fonts/plus-jakarta-sans.woff2') format('woff2');
         unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
       }
+      @font-face {
+        font-family: 'JetBrains Mono';
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url('/fonts/jetbrains-mono.woff2') format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
       html, body {
         background-color: #0e1015;
         color: #f1f3f7;
         margin: 0;
         padding: 0;
       }
+      html.light, html.light body {
+        background-color: #f4f6fa;
+        color: #0f172a;
+      }
     </style>
     <!-- Core SEO Meta Tags -->
     <meta name="title" content="Adit Hardiansyah Surachman | Software Engineer & Network Security" />
-    <meta name="description" content="Portofolio resmi Adit Hardiansyah Surachman. Lulusan S1 Teknik Informatika STMIK Mardira Indonesia (IPK 3.62) dengan sertifikasi Google Cybersecurity dan BNSP. Spesialis full-stack web dan keamanan jaringan." />
-    <meta name="keywords" content="Adit Hardiansyah Surachman, Adit Surachman, Sadut, Software Engineer Bandung, Full Stack Developer, STMIK Mardira Indonesia, Keamanan Jaringan, Google Cybersecurity, BNSP, Portfolio Adit" />
+    <meta name="description" content="Portofolio resmi Adit Hardiansyah Surachman. Lulusan S1 Teknik Informatika STMIK Mardira Indonesia (IPK 3.62) dengan sertifikasi Google Cybersecurity dan BNSP. Spesialis full-stack web, aplikasi mobile, dan keamanan jaringan." />
+    <meta name="keywords" content="Adit Hardiansyah Surachman, Adit Surachman, Software Engineer Bandung, Full Stack Developer, STMIK Mardira Indonesia, Keamanan Jaringan, Google Cybersecurity, BNSP, Portfolio Adit" />
     <meta name="author" content="Adit Hardiansyah Surachman" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <link rel="canonical" href="https://www.portfolio-adit.web.id/" />
-    <!-- Geographic & Local SEO (GEO) Meta Tags -->
+    <!-- Geographic & Local SEO Meta Tags -->
     <meta name="geo.region" content="ID-JB" />
     <meta name="geo.placename" content="Bandung" />
     <meta name="geo.position" content="-6.9175;107.6191" />
@@ -61,7 +82,7 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://www.portfolio-adit.web.id/" />
-    <meta name="twitter:title" content="Adit Hardiansyah Surachman | Software Engineer" />
+    <meta name="twitter:title" content="Adit Hardiansyah Surachman | Software Engineer & Network Security" />
     <meta name="twitter:description" content="S1 Teknik Informatika STMIK Mardira Indonesia (IPK 3.62) • Google Cybersecurity & BNSP Certified." />
     <meta name="twitter:image" content="https://www.portfolio-adit.web.id/assets/profile.jpg" />
   </head>
@@ -77,22 +98,25 @@
           "@type": "Person",
           "@id": "https://www.portfolio-adit.web.id/#person",
           "name": "Adit Hardiansyah Surachman",
-          "alternateName": ["Adit Surachman", "Sadut"],
+          "alternateName": ["Adit Surachman"],
           "jobTitle": "Software Engineer & Network Security Specialist",
-          "url": "https://www.portfolio-adit.web.id",
+          "url": "https://www.portfolio-adit.web.id/",
           "image": "https://www.portfolio-adit.web.id/assets/profile.jpg",
           "email": "mailto:adithardiansyah091@gmail.com",
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Bandung",
             "addressRegion": "Jawa Barat",
-            "postalCode": "40111",
             "addressCountry": "ID"
           },
-          "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": -6.9175,
-            "longitude": 107.6191
+          "homeLocation": {
+            "@type": "Place",
+            "name": "Bandung, Jawa Barat, Indonesia",
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": -6.9175,
+              "longitude": 107.6191
+            }
           },
           "alumniOf": {
             "@type": "CollegeOrUniversity",
@@ -121,7 +145,7 @@
             {
               "@type": "EducationalOccupationalCredential",
               "credentialCategory": "certification",
-              "name": "Sertifikasi Kompetensi BNSP",
+              "name": "Sertifikasi Kompetensi BNSP / UKK Teknik Pemesinan",
               "recognizedBy": {
                 "@type": "Organization",
                 "name": "Badan Nasional Sertifikasi Profesi (BNSP)"
@@ -130,13 +154,15 @@
           ],
           "sameAs": [
             "https://github.com/Wilhelm-art",
-            "https://linkedin.com/in/adit-hardiansyah-surachman-b9aab1315/"
+            "https://www.linkedin.com/in/adit-hardiansyah-surachman-b9aab1315/"
           ],
           "knowsAbout": [
             "Software Engineering",
             "Full-Stack Web Development",
             "React",
+            "React Native",
             "TypeScript",
+            "Laravel",
             "Node.js",
             "Network Security",
             "Linux Server Administration",
@@ -162,6 +188,9 @@
           "name": "Adit Hardiansyah Surachman | Software Engineer & Network Security",
           "isPartOf": {
             "@id": "https://www.portfolio-adit.web.id/#website"
+          },
+          "mainEntity": {
+            "@id": "https://www.portfolio-adit.web.id/#person"
           },
           "about": {
             "@id": "https://www.portfolio-adit.web.id/#person"

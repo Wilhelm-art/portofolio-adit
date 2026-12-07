@@ -1,4 +1,4 @@
-import { execSync } from 'child_process';
+import { execSync, spawnSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -66,28 +66,28 @@ async function captureAuthenticCover(liveUrl, outputPath) {
     await page.screenshot({ path: tempPng });
     await browser.close();
 
-    // Convert and compress to WebP using Python PIL (installed on machine)
-    execSync(`python -c "
-from PIL import Image
-raw = Image.open('${tempPng.replace(/\\/g, '/')}')
-w, h = raw.size
-target_ratio = 640 / 400
-crop_h = int(w / target_ratio)
-if crop_h > h:
-    crop_w = int(h * target_ratio)
-    left = (w - crop_w) // 2
-    top = 0
-    right = left + crop_w
-    bottom = h
-else:
-    left = 0
-    top = 0
-    right = w
-    bottom = crop_h
-cropped = raw.crop((left, top, right, bottom))
-resized = cropped.resize((640, 400), Image.Resampling.LANCZOS)
-resized.save('${outputPath.replace(/\\/g, '/')}', 'WEBP', quality=85)
-"`);
+    // Convert and compress to WebP using Python PIL (safe arg passing, no shell interpolation)
+    const pyScript = [
+      'import sys',
+      'from PIL import Image',
+      'raw = Image.open(sys.argv[1])',
+      'w, h = raw.size',
+      'target_ratio = 640 / 400',
+      'crop_h = int(w / target_ratio)',
+      'if crop_h > h:',
+      '    crop_w = int(h * target_ratio)',
+      '    left = (w - crop_w) // 2',
+      '    box = (left, 0, left + crop_w, h)',
+      'else:',
+      '    box = (0, 0, w, crop_h)',
+      'cropped = raw.crop(box)',
+      'resized = cropped.resize((640, 400), Image.Resampling.LANCZOS)',
+      'resized.save(sys.argv[2], "WEBP", quality=85)',
+    ].join('\n');
+    const pyRes = spawnSync('python', ['-c', pyScript, tempPng, outputPath], { stdio: 'inherit' });
+    if (pyRes.status !== 0) {
+      throw new Error(`Python image conversion exited with code ${pyRes.status}`);
+    }
 
     if (fs.existsSync(tempPng)) fs.unlinkSync(tempPng);
     console.log(`  ✓ Generated authentic anti-slop cover: ${path.basename(outputPath)}`);
